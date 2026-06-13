@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第67回 宝塚記念（GⅠ）出走馬ダッシュボード｜競馬蒼天</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+Antique:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#0d1411;--bg2:#101a15;--panel:#15211b;--panel2:#19271f;--line:#264035;
+ --ink:#e9f1ec;--mut:#9bb3a6;--dim:#6f8b7e;
+ --gold:#d8b15a;--green:#3bbd84;--red:#e05a4f;--blue:#5fa3df;--purple:#a88bdc;--orange:#e8804a;
+ --w1:#ffffff;--w2:#1C1C1C;--w3:#FF0000;--w4:#0070C0;--w5:#FFFF00;--w6:#92D050;--w7:#FFC000;--w8:#FF5AE6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.6;padding-bottom:40px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+h1,h2,h3,.disp{font-family:"Zen Kaku Gothic Antique","Noto Sans JP",sans-serif}
+/* header */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0d1411 70%,rgba(13,20,17,.92));border-bottom:1px solid var(--line);padding:14px 0 12px}
+.hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.g1{font-family:"Dela Gothic One",sans-serif;font-size:13px;color:#0d1411;background:var(--gold);padding:5px 10px;border-radius:6px;letter-spacing:1px}
+.htitle{font-family:"Dela Gothic One",sans-serif;font-size:26px;letter-spacing:.5px;color:var(--ink)}
+.hsub{color:var(--mut);font-size:13px;margin-top:2px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;color:var(--mut)}
+.chip b{color:var(--ink);font-weight:700}
+.chip .gd{color:var(--gold)}
+/* sections */
+section{margin-top:26px}
+.shead{font-size:18px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.shead .en{font-family:"Dela Gothic One",sans-serif;font-size:12px;color:var(--dim);letter-spacing:1px}
+/* view panel */
+.view{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.view .cols{column-count:2;column-gap:26px;font-size:14.5px;color:#dce7e0}
+@media(max-width:680px){.view .cols{column-count:1}}
+.view p{margin-bottom:10px;break-inside:avoid}
+.mk{font-weight:700}
+.m-hon{color:var(--gold)}.m-tai{color:var(--blue)}.m-tan{color:var(--red)}.m-ren{color:var(--green)}.m-osa{color:var(--gold)}.m-x{color:var(--purple)}.m-ana{color:var(--orange)}
+/* controls */
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.fchips{display:flex;gap:7px;flex-wrap:wrap}
+.fc{background:var(--panel);border:1px solid var(--line);color:var(--mut);border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
+.fc.on{background:var(--green);color:#08130d;border-color:var(--green);font-weight:700}
+.sortsel{margin-left:auto;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit}
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;transition:.15s;position:relative}
+.card:hover{border-color:var(--dim)}
+.card.hl{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.ctop{display:flex;align-items:center;gap:10px}
+.nobox{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;flex:0 0 auto;border:1px solid rgba(255,255,255,.25)}
+.nm{font-family:"Zen Kaku Gothic Antique";font-weight:900;font-size:16.5px;line-height:1.15}
+.jk{color:var(--mut);font-size:12px}
+.badge{margin-left:auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;flex:0 0 auto}
+.meta{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:9px;font-size:11.5px;color:var(--mut)}
+.meta b{color:var(--ink);font-weight:500}
+.tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--mut)}
+.tag.tr-a{color:#ffe6a3;border-color:#5a4a1e}.tag.tr-x{color:#e3b7b3;border-color:#5a2a26}
+.oddrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.obar{flex:1;height:8px;background:var(--bg2);border-radius:5px;overflow:hidden}
+.ofill{height:100%;border-radius:5px}
+.oval{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.note{max-height:0;overflow:hidden;transition:max-height .28s ease;color:#cfe0d8;font-size:12.8px;border-top:1px solid transparent}
+.card.open .note{max-height:320px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.exp{position:absolute;right:12px;bottom:10px;color:var(--dim);font-size:11px}
+/* pace / formation */
+.twocol{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+@media(max-width:820px){.twocol{grid-template-columns:1fr}}
+.pbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.gaugewrap{margin:6px 0 4px}
+.gauge{height:12px;border-radius:7px;background:linear-gradient(90deg,#2a6df0,#2bbf7e,#e8c23a,#e0563f);position:relative}
+.pin{position:absolute;top:-4px;width:4px;height:20px;background:#fff;border-radius:2px;box-shadow:0 0 4px rgba(0,0,0,.7)}
+.glabels{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:5px}
+.scen{margin-top:12px}
+.scen .s{padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:#d5e3dc}
+.scen .s b{color:var(--ink)}
+.scen .s.main b{color:var(--green)}
+.scen .s.wild b{color:var(--orange)}
+/* buys */
+.buys{display:flex;flex-direction:column;gap:10px}
+.buyline{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14px}
+.buyline .lbl{font-family:"Zen Kaku Gothic Antique";font-weight:900;color:var(--gold);margin-right:8px}
+.buyline b{color:var(--red)}
+/* ranking */
+.ranklist{display:flex;flex-direction:column;gap:5px}
+.rk{display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 12px}
+.rkn{font-family:"Dela Gothic One";font-size:14px;color:var(--dim);min-width:26px}
+.rk .nb{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;border:1px solid rgba(255,255,255,.25)}
+.rk .rnm{font-weight:700;font-family:"Zen Kaku Gothic Antique"}
+.rk .role{margin-left:auto;color:var(--mut);font-size:12px}
+.rk .rbadge{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+<h2 class="sronly">第67回宝塚記念の出走馬ダッシュボード。印・予想オッズ・脚質・想定隊列を整理した予想版です。</h2>
+<header><div class="wrap">
+  <div class="hrow">
+    <span class="g1">GⅠ</span>
+    <span class="htitle">第67回 宝塚記念</span>
+  </div>
+  <div class="hsub">2026年6月14日（日）15:40発走　阪神・芝2200m（右回り・内／Bコース）　3歳上・定量・18頭　｜　本紙：競馬蒼天</div>
+  <div class="chips">
+    <span class="chip">頭数 <b>18頭</b></span>
+    <span class="chip">距離 <b>芝2200m</b></span>
+    <span class="chip">想定ペース <b>平均〜ややハイ</b></span>
+    <span class="chip">本命 <b class="gd">◎クロワデュノール</b></span>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+<section>
+  <div class="shead">本紙見解 <span class="en">OUR VIEW</span></div>
+  <div class="view"><div class="cols">
+    <p><span class="mk m-hon">◎クロワデュノール</span>が断然の主役。大阪杯①→天皇賞(春)①と破竹の連勝で、前人未到の春古馬三冠へ王手をかけた。追い切りはA評価で「高いレベルで状態を維持」、3枠5番の絶好枠も味方する。3〜4角から早めに動くロングスパートは、直線の短い阪神内回りに最も適性が高い。死角は小さく、自信の本命だ。</p>
+    <p>対抗は<span class="mk m-tai">○メイショウタバル</span>。昨年の覇者で、武豊の手綱から自分のペースに持ち込む逃げが最大の武器。8枠16番でも1コーナーまで約525mと長く、楽に前へ取り付ける。淀みなく運べば史上3頭目の連覇・父仔制覇が見える。単穴は<span class="mk m-tan">▲レガレイラ</span>。追い切りS評価の絶好気配で、良馬場の牝馬は近年5/5で馬券内。大外⑰から脚を溜め、流れが速まれば一気がある。</p>
+    <p>連下は<span class="mk m-ren">△ダノンデサイル</span>（最内①・大阪杯③有馬③と堅実）と<span class="mk m-ren">△コスモキュランダ</span>（早め進出のまくりが内回り向き）。押さえに<span class="mk m-osa">☆マイユニバース</span>、前々で粘れば残り目も。人気の<span class="mk m-x">✕ミュージアムマイル</span>は有馬以来5カ月・斤量増で評価を一段下げる。穴は金鯱賞①の追込<span class="mk m-ana">⑬シェイクユアハート</span>、前崩れ歓迎の末脚を警戒したい。</p>
+    <p>展開はメイショウタバルが先手、マイユニバース・ミステリーウェイが続いて単騎にはなりにくい。下り坂発進で前半は流れやすく、阪神の急坂を2度越える持続力戦。好位差しのクロワデュノールが最も信頼でき、後方一気のレガレイラと、まくりのコスモキュランダが脅かす構図と読む。</p>
+  </div></div>
+</section>
+
+<section>
+  <div class="shead">出走馬ダッシュボード <span class="en">RUNNERS</span></div>
+  <div class="controls">
+    <div class="fchips" id="fchips">
+      <span class="fc on" data-f="all">全頭</span>
+      <span class="fc" data-f="top">◎○▲</span>
+      <span class="fc" data-f="ren">△連下</span>
+      <span class="fc" data-f="osae">☆押さえ</span>
+      <span class="fc" data-f="ana">穴・状態注</span>
+      <span class="fc" data-f="hidenone">無印を隠す</span>
+    </div>
+    <div class="sortsel">並び替え
+      <select id="sort">
+        <option value="num">馬番順</option>
+        <option value="rank" selected>本紙評価順</option>
+        <option value="odds">予想オッズ順</option>
+      </select>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <div class="shead">ペース＆想定隊列 <span class="en">PACE &amp; FORMATION</span></div>
+  <div class="twocol">
+    <div class="pbox">
+      <svg id="course" viewBox="0 0 560 350" width="100%" style="display:block"></svg>
+      <div style="color:var(--dim);font-size:11.5px;margin-top:6px;line-height:1.5">右回り（時計回り）／発走＝ゴール板の約500m手前〔2200−約1700・内/Bコース〕→ゴール板を1回通過→1周→決勝。1コーナーまで約525m・下り坂発進、急坂を2度越える。◎金リング＝⑤クロワデュノール／逃＝⑯メイショウタバル。</div>
+    </div>
+    <div class="pbox">
+      <div style="font-weight:700;margin-bottom:6px">想定ペース　<span style="color:var(--orange)">平均〜ややハイ（持続）</span></div>
+      <div class="gaugewrap"><div class="gauge"><div class="pin" style="left:60%"></div></div>
+      <div class="glabels"><span>スロー</span><span>平均</span><span>ハイ</span></div></div>
+      <div class="scen">
+        <div class="s main"><b>本線：ミドル〜やや速の持続力勝負</b>　タバルが淀みなく刻み、好位のクロワデュノールが抜け出す。後方のレガレイラが追うが届かず、力通り。</div>
+        <div class="s"><b>前残り：タバルの単騎</b>　各馬が牽制し合いスロー〜ミドル。タバルが粘り、内枠先行のダノン・シュガークンが残る。</div>
+        <div class="s wild"><b>波乱：ハイペース前崩れ</b>　タバル・ミステリーウェイ・マイユニが競り合い、坂で先行勢が止まる。レガレイラ・シェイクユアハート・ミュージアムマイルら差し追込が台頭。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shead">買い目 <span class="en">BETS</span></div>
+  <div class="buys">
+    <div class="buyline"><span class="lbl">馬単</span>⑤→⑯・⑰・①</div>
+    <div class="buyline"><span class="lbl">3連複</span><b>本線</b> ⑤-⑯-⑰　／　軸⑤流し ⑤-(⑯⑰①)-(⑨⑮⑬)</div>
+    <div class="buyline"><span class="lbl">3連単</span><b>本線</b> ⑤→⑯→⑰ フォーメーション　／　<b>大穴</b> ⑤→⑰→⑬・⑨</div>
+  </div>
+</section>
+
+<section>
+  <div class="shead">本紙最終序列 <span class="en">RANKING</span></div>
+  <div class="ranklist" id="ranklist"></div>
+</section>
+
+<footer><div>
+  <div class="legend" id="legend"></div>
+  <div>枠色：1白 2黒 3赤 4青 5黄 6緑 7橙 8桃。予想オッズはSPREAD編集部の想定値（参考）。印・見解は本紙（競馬蒼天）の予想であり、的中を保証するものではありません。馬体重・馬場・最終オッズは確定値と異なる場合があります。</div>
+</div></footer>
+</div>
+
+<script>
+const W={1:'#ffffff',2:'#1C1C1C',3:'#FF0000',4:'#0070C0',5:'#FFFF00',6:'#92D050',7:'#FFC000',8:'#FF5AE6'};
+const WT={1:'#111',2:'#fff',3:'#fff',4:'#fff',5:'#111',6:'#111',7:'#111',8:'#111'};
+const MKC={'◎':'#d8b15a','○':'#5fa3df','▲':'#e05a4f','△':'#3bbd84','☆':'#c8b27a','✕':'#a88bdc','穴':'#e8804a','':'#6f8b7e'};
+const MKT={'◎':'#08130d','○':'#08130d','▲':'#fff','△':'#08130d','☆':'#08130d','✕':'#fff','穴':'#08130d','':'#0d1411'};
+const GRP={'◎':'top','○':'top','▲':'top','△':'ren','☆':'osae','穴':'ana','✕':'ana','':'none'};
+const ROLE={'◎':'本命','○':'対抗','▲':'単穴','△':'連下','☆':'押さえ','✕':'状態注','穴':'大穴','':'無印'};
+// [num,name,waku,jockey,sire,mf,barn,prev,mark,rank,trainTxt,trainCls,odds,leg,noteY]
+const H=[
+[1,"ダノンデサイル",1,"戸崎圭太","エピファネイア","Congrats","栗東・安田翔伍","大阪杯③／有馬記念③","△",4,"順調・好気配","b",6.9,"先行","前走大阪杯③、有馬記念③と上位を外さない堅実派。本来は左回り向きだが、阪神2200は1角まで約525mと長く、最内①でロスなく運べるのは好材料。良馬場かつ直線急坂は〔3-0-4-0〕と得意。先行して粘り込み、3着内の中心に。"],
+[2,"ミュージアムマイル",1,"D.レーン","リオンディーズ","ハーツクライ","栗東・高柳大輔","有馬記念①／天皇賞秋②","✕",7,"5カ月ぶり・要状態","c",5.2,"差し","昨年の有馬記念①の実力馬だが、ドバイ・香港を見送り有馬以来5カ月ぶり。有馬直行は〔0.1.1.3〕で勝ち例なく、斤量2kg増も逆風。能力は最上位もローテと状態に不安を抱え、人気でも評価を下げて状態注の扱い。"],
+[3,"シュガークン",2,"吉村誠之助","ドゥラメンテ","サクラバクシンオー","栗東・清水久詞","新潟大賞典⑮／青葉賞①","",15,"標準","c",120.0,"先行","半兄に顕彰馬キタサンブラックを持つ良血。青葉賞①の実績はあるが、前走新潟大賞典⑮と立て直し途上。先行力は使えるが、G1の相手強化では一枚足りない印象で評価は控えめ。"],
+[4,"ミクニインスパイア",2,"丹内祐次","アドマイヤマーズ","ティンバーカントリー","美浦・林徹","日経賞②／グレートＦ①","",14,"標準","c",61.8,"先行","条件戦から勝ち上がり日経賞②まで駆けた上がり馬。前で粘る競馬が身上だが、初のGⅠ・一線級相手は未知数。展開が向けば残り目まで、人気もないだけにヒモなら一考。"],
+[5,"クロワデュノール",3,"北村友一","キタサンブラック","Cape Cross","栗東・斉藤崇史","天皇賞春①／大阪杯①","◎",1,"A評価・余力十分","a",2.3,"好位(自在)","大阪杯①→天皇賞春①と充実一途、春古馬三冠へ王手。追い切りはA評価で「高いレベルで維持」、3枠5番の絶好枠も味方。3〜4角で早めに動くロングスパートが身上で、直線の短い阪神内回りは最も合う舞台。断然の主役で本命。"],
+[6,"ビザンチンドリーム",3,"西村淳也","エピファネイア","ジャングルポケット","栗東・坂口智康","アミールＴ⑦／フォワ賞①","",12,"標準","c",12.9,"差し","仏フォワ賞①と海外重賞を制した実力派。エピファネイア産駒のスタミナは魅力だが、前走サウジのアミールトロフィー⑦と本調子は今ひとつ。展開待ちの差しで、ハイペースなら浮上余地。"],
+[7,"ファミリータイム",4,"幸英明","リアルスティール","Galileo","栗東・石坂公一","阪神大賞典⑨／日経新春②","",17,"標準","c",160.0,"差し","日経新春杯②の実績はあるが、前走阪神大賞典⑨。長距離寄りのステイヤーで、2200の決め手勝負ではやや忙しい。展開待ちの伏兵。"],
+[8,"タガノデュード",4,"高杉吏麒","ヤマカツエース","ハーツクライ","栗東・宮徹","天皇賞春⑥／小倉大①","",13,"標準","c",64.6,"先行","小倉大賞典①のハンデ戦巧者。前走天皇賞春⑥は距離も長く度外視可。先行して粘りたいが、GⅠの一線級相手では壁が高い。"],
+[9,"コスモキュランダ",5,"横山武史","アルアイン","Southern Image","美浦・加藤士津八","日経賞⑦／有馬記念②","△",5,"動き上向き","b",51.2,"まくり差し","一昨年の皐月賞②・有馬記念②の素質馬。前走日経賞⑦は度外視可で、早めに動いて持続力を活かすまくり脚質は阪神内回り向き。ロベルト的なスタミナを武器に、本命が動く位置から差し込む連下本線。"],
+[10,"ジューンテイク",5,"松山弘平","キズナ","シンボリクリスエス","栗東・武英智","クイーンＥ⑧／京都記念①","",11,"標準","c",60.0,"好位","今春の京都記念①と阪神に近い舞台で実績。前走クイーンエリザベス2世C⑧は香港遠征。好位から立ち回れれば馬券圏内も視野に入る。"],
+[11,"シンエンペラー",6,"坂井瑠星","Siyouni","Galileo","栗東・矢作芳人","天皇賞春⑦／ネオムＴ④","",9,"標準","c",73.9,"差し","Siyouni×Galileoの欧州良血で半兄に活躍馬。前走天皇賞春⑦。中団から立ち回るが、勝ち切るには展開の助けが要る。一発の魅力は秘める。"],
+[12,"マイネルエンペラー",6,"川田将雅","ゴールドシップ","ロージズインメイ","栗東・清水久詞","阪神大賞典⑤／ＡＪＣＣ⑪","",16,"標準","c",80.3,"差し","日経賞①の実績馬で川田に乗り替わり。前走阪神大賞典⑤。ゴールドシップ産駒のスタミナはあるが、GⅠ上位とは差があり評価は控えめ。"],
+[13,"シェイクユアハート",7,"古川吉洋","ハーツクライ","Sri Pekan","栗東・宮徹","金鯱賞①／中日新聞杯①","穴",8,"勢い持続","b",34.1,"追込","前走金鯱賞①を大外一気で差し切り重賞2勝目。ハーツクライ産駒の末脚は本物で、ハイペースで前が崩れる波乱なら一気に突き抜ける。人気薄なら狙う大穴。"],
+[14,"スティンガーグラス",7,"岩田望来","キズナ","Not for Sale","栗東・友道康夫","ダイヤモンド①／アルゼンチン②","",10,"標準","c",28.7,"差し","ダイヤモンドS①の長距離巧者。Lyphard持ちの持続力は魅力だが、GⅠのスピード勝負ではやや忙しい。展開待ちで、上位人気なら過剰気味か。"],
+[15,"マイユニバース",7,"横山典弘","レイデオロ","ネオユニヴァース","栗東・武幸四郎","日経賞①／湾岸Ｓ①","☆",6,"気配良","b",15.8,"先行(逃げも)","日経賞①を逃げ切るなど自在の先行力。横山典の手綱で前々の好位を取り切れれば。メイショウタバルと隊列を作りペースを左右する展開の鍵で、前残りなら押さえ必須の一頭。"],
+[16,"メイショウタバル",8,"武豊","ゴールドシップ","フレンチデピュティ","栗東・石橋守","大阪杯②／宝塚記念①","○",2,"連覇仕上げ良好","b",3.7,"逃げ","昨年の覇者で連覇＆父仔制覇を狙う。前走大阪杯②。武豊の手綱で自分のペースに持ち込む逃げが最大の武器で、8枠16番でも1角まで長く前に取り付ける。淀みなく運べば直線でもうひと粘り、対抗に推す。"],
+[17,"レガレイラ",8,"C.ルメール","スワーヴリチャード","ハービンジャー","美浦・木村哲也","有馬記念④／エリザベス①","▲",3,"S評価・絶好","a",8.6,"追込","GⅠ3勝の現役牝馬トップクラス。追い切りはS評価で「前走以上のパフォーマンスも」と絶好。昨年の宝塚⑪は度外視でき、良馬場の牝馬は近年5/5で馬券内。大外から脚を溜め、ハイペースなら一気の単穴。"],
+[18,"ミステリーウェイ",8,"松本大輝","ジャスタウェイ","High Chaparral","栗東・小林真也","天皇賞春⑧／アルゼンチン①","",18,"標準","c",200.0,"先行","アルゼンチン共和国杯①の実績はあるが、前走天皇賞春⑧。先行してメイショウタバルを2番手で追う役回り。ハナを譲れば持ち味は出るが、勝ち負けまでは。"],
+];
+const idx={num:0,name:1,waku:2,jockey:3,sire:4,mf:5,barn:6,prev:7,mark:8,rank:9,trainTxt:10,trainCls:11,odds:12,leg:13,note:14};
+let curFilter='all',curSort='rank';
+const grid=document.getElementById('grid');
+function oddsPct(o){const c=Math.min(o,50);return Math.max(7,Math.round((1-(c-2.3)/(50-2.3))*100));}
+function oddsColor(o){if(o<=4)return'#3bbd84';if(o<=10)return'#7bc46a';if(o<=20)return'#c9be4e';if(o<=45)return'#dd9a45';return'#9b6f5e';}
+function card(h){
+  const w=h[idx.waku],mk=h[idx.mark];
+  const hl=(mk==='◎'||mk==='○')?'hl':'';
+  const oc=oddsColor(h[idx.odds]),op=oddsPct(h[idx.odds]);
+  const odisp=h[idx.odds]>=50?h[idx.odds].toFixed(1)+'〜':h[idx.odds].toFixed(1);
+  const trCls=h[idx.trainCls]==='a'?'tr-a':(h[idx.trainCls]==='x'?'tr-x':'');
+  return `<div class="card ${hl}" data-num="${h[idx.num]}">
+    <div class="ctop">
+      <div class="nobox" style="background:${W[w]};color:${WT[w]}">${h[idx.num]}</div>
+      <div><div class="nm">${h[idx.name]}</div><div class="jk">${h[idx.jockey]}</div></div>
+      <div class="badge" style="background:${MKC[mk]};color:${MKT[mk]}">${mk||'－'}</div>
+    </div>
+    <div class="meta">
+      <span>父 <b>${h[idx.sire]}</b></span>
+      <span>母父 <b>${h[idx.mf]}</b></span>
+      <span>前走 <b>${h[idx.prev].split('／')[0]}</b></span>
+      <span>脚質 <b>${h[idx.leg]}</b></span>
+      <span>${h[idx.barn]}</span>
+    </div>
+    <div class="tags">
+      <span class="tag ${trCls}">調教 ${h[idx.trainTxt]}</span>
+      <span class="tag">${ROLE[mk]}</span>
+      <span class="tag">評価 ${h[idx.rank]}位</span>
+    </div>
+    <div class="oddrow">
+      <div class="obar"><div class="ofill" style="width:${op}%;background:${oc}"></div></div>
+      <div class="oval">${odisp}倍</div>
+    </div>
+    <div class="note">${h[idx.note]}</div>
+    <div class="exp">タップで短評 ▾</div>
+  </div>`;
+}
+function render(){
+  let list=H.slice();
+  if(curSort==='num')list.sort((a,b)=>a[idx.num]-b[idx.num]);
+  else if(curSort==='rank')list.sort((a,b)=>a[idx.rank]-b[idx.rank]);
+  else if(curSort==='odds')list.sort((a,b)=>a[idx.odds]-b[idx.odds]);
+  list=list.filter(h=>{const g=GRP[h[idx.mark]];
+    if(curFilter==='all')return true;
+    if(curFilter==='hidenone')return g!=='none';
+    return g===curFilter;});
+  grid.innerHTML=list.map(card).join('');
+  grid.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+}
+document.getElementById('fchips').addEventListener('click',e=>{const t=e.target.closest('.fc');if(!t)return;
+  document.querySelectorAll('.fc').forEach(x=>x.classList.remove('on'));t.classList.add('on');curFilter=t.dataset.f;render();});
+document.getElementById('sort').addEventListener('change',e=>{curSort=e.target.value;render();});
+render();
+
+// ranking
+const rl=document.getElementById('ranklist');
+H.slice().sort((a,b)=>a[idx.rank]-b[idx.rank]).forEach(h=>{const w=h[idx.waku],mk=h[idx.mark];
+  rl.insertAdjacentHTML('beforeend',`<div class="rk"><span class="rkn">${h[idx.rank]}</span>
+   <span class="nb" style="background:${W[w]};color:${WT[w]}">${h[idx.num]}</span>
+   <span class="rbadge" style="background:${MKC[mk]};color:${MKT[mk]}">${mk||'－'}</span>
+   <span class="rnm">${h[idx.name]}</span><span class="role">${ROLE[mk]}・${h[idx.jockey]}</span></div>`);});
+
+// legend
+const leg=document.getElementById('legend');
+[['◎','本命'],['○','対抗'],['▲','単穴'],['△','連下'],['☆','押さえ'],['✕','状態注'],['穴','大穴']].forEach(([m,r])=>{
+  leg.insertAdjacentHTML('beforeend',`<span><span class="dot" style="background:${MKC[m]}"></span>${m} ${r}</span>`);});
+
+// ===== formation SVG: 阪神 芝2200m 右回り（内/B） =====
+(function(){
+  const svg=document.getElementById('course');const NS='http://www.w3.org/2000/svg';
+  const L=80,R=480,TOP=78,BOT=210,ry=66;
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const d=`M ${L} ${BOT} L ${R} ${BOT} A ${ry} ${ry} 0 0 0 ${R} ${TOP} L ${L} ${TOP} A ${ry} ${ry} 0 0 0 ${L} ${BOT} Z`;
+  svg.appendChild(el('path',{d,fill:'#0c1813',stroke:'#3a5a4b','stroke-width':12}));
+  const lab=(x,y,t,c,s,w)=>{const e=el('text',{x,y,fill:c||'#9bb3a6','font-size':s||12,'font-family':'Noto Sans JP','text-anchor':'middle','font-weight':w||400});e.textContent=t;svg.appendChild(e);};
+  lab(280,30,'阪神 ・ 芝2200m ・ 右回り（内）','#e9f1ec',16,700);
+  // ゴール＝下直線左端（右回り）
+  svg.appendChild(el('line',{x1:L+12,y1:BOT-13,x2:L+12,y2:BOT+13,stroke:'#fff','stroke-width':3}));
+  lab(L+12,BOT+28,'ゴール','#fff',12,700);lab((L+R)/2,BOT+28,'ホームストレッチ','#9bb3a6',11);
+  lab(L-26,BOT-28,'1C','#6f8b7e',10);lab(L-26,TOP+28,'2C','#6f8b7e',10);lab((L+R)/2,TOP-12,'向正面','#9bb3a6',11);
+  lab(R+26,TOP+28,'3C','#6f8b7e',10);lab(R+26,BOT-28,'4C','#6f8b7e',10);
+  // 発走
+  const sx=L+260;svg.appendChild(el('line',{x1:sx,y1:BOT-13,x2:sx,y2:BOT+13,stroke:'#d8b15a','stroke-width':2.5,'stroke-dasharray':'5 3'}));lab(sx,BOT+28,'発走','#d8b15a',10,700);
+  const arrow=(x,y,dir)=>svg.appendChild(el('path',{d:dir>0?`M ${x} ${y} l 13 5 l -13 5 z`:`M ${x} ${y} l -13 5 l 13 5 z`,fill:'#3bbd84'}));
+  arrow((L+R)/2+7,BOT-7,-1);arrow((L+R)/2-7,TOP-5,1);
+  const order=[16,15,18,1,3,4,8,10,5,11,6,14,7,2,12,9,13,17];
+  const Hmap={};H.forEach(h=>Hmap[h[0]]=h);
+  const xLead=R-100,dx=((R-100)-(L+34))/(order.length-1);
+  order.forEach((num,i)=>{const h=Hmap[num],w=h[2];const x=xLead-i*dx,y=TOP+((i%2)?17:0);
+    if(num===16)svg.appendChild(el('circle',{cx:x,cy:y,r:12.5,fill:'none',stroke:'#d8b15a','stroke-width':2}));
+    if(num===5)svg.appendChild(el('circle',{cx:x,cy:y,r:13,fill:'none',stroke:'#e05a4f','stroke-width':2.6}));
+    svg.appendChild(el('circle',{cx:x,cy:y,r:9.5,fill:W[w],stroke:'#0c1813','stroke-width':1.2}));
+    const t=el('text',{x,y:y+3.4,fill:WT[w],'font-size':9.5,'font-weight':700,'font-family':'Noto Sans JP','text-anchor':'middle'});t.textContent=num;svg.appendChild(t);});
+  lab(280,300,'先頭＝⑯（逃）→後方＝⑰（追込）　向正面の隊列イメージ','#6f8b7e',10.5);
+})();
+</script>
+</body>
+</html>

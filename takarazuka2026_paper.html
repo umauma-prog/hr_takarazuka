@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+@page{size:A3 portrait;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:297mm;height:420mm}
+body{font-family:"Hiragino Kaku Gothic Pro W3","Hiragino Sans","Noto Sans CJK JP",sans-serif;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:297mm;height:420mm;overflow:hidden}
+.abs{position:absolute}
+.vt{writing-mode:vertical-rl;text-orientation:upright}
+/* ---- color panels ---- */
+.bg-main{left:11.2mm;top:27.5mm;width:267.4mm;height:214mm;background:transparent}
+.navy-title{left:11.2mm;top:27mm;width:183mm;height:21.3mm;background:#22227A}
+.gold{left:194.7mm;top:15.2mm;width:98.3mm;height:27mm;background:#FFC000;border-radius:14mm}
+.bluepanel{left:226.4mm;top:47.1mm;width:63.6mm;height:195.7mm;background:#156082}
+.navy-course{left:11.2mm;top:243.4mm;width:107.2mm;height:13.8mm;background:#22227A}
+.lblue-top{left:257.5mm;top:243.4mm;width:27.1mm;height:88.2mm;background:#156082}
+.lblue-buy{left:257.5mm;top:336.3mm;width:27.1mm;height:47.7mm;background:#156082}
+.buybox{left:119.2mm;top:336.3mm;width:135.6mm;height:47.7mm;background:#fff;border:1.4pt solid #22227A}
+.diagbox{left:13.4mm;top:261.3mm;width:102.8mm;height:68.5mm;background:#156082;border:1pt solid #22227A}
+/* ---- header text ---- */
+.date{left:11.2mm;top:15.2mm;width:182mm;height:8.4mm;font-size:9pt;color:#111;white-space:nowrap}
+.title{left:11.2mm;top:27mm;width:183mm;height:21.3mm;color:#fff;display:flex;align-items:center;padding:0 2mm;overflow:hidden;font-family:"Hiragino Sans W9","Hiragino Sans","Noto Sans CJK JP",sans-serif;font-weight:900;line-height:1;white-space:nowrap}
+.title .rn{display:inline-block;font-size:36pt;letter-spacing:1.2pt;transform:scaleY(1.5);transform-origin:left center;-webkit-text-stroke:1.2px #0d0d40;text-shadow:2.4px 2.4px 0 rgba(0,0,0,.5),0 0 1px #000}
+.title .rn .g2{color:#ffd23d}
+.mast{left:194.7mm;top:15.2mm;width:98.3mm;height:27mm;display:flex;align-items:center;justify-content:center}
+.mast .nm{font-size:38pt;font-weight:900;letter-spacing:1pt;color:#FF0000;font-style:italic;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans CJK JP"}
+/* 煽りキャッチ（縦） */
+.gi{left:274mm;top:50mm;width:16mm;height:188mm;font-size:30pt;font-weight:900;color:#fff;letter-spacing:0.5pt;line-height:1.0;font-family:"Hiragino Sans W8","Hiragino Sans","Noto Sans CJK JP",sans-serif;display:flex;align-items:flex-start;justify-content:center;text-shadow:1.7px 1.7px 0 rgba(0,0,0,.4)}
+/* ◎本命 飾り字 */
+.abs.honmei{left:227mm;top:47mm;width:47mm;height:194mm;display:flex;align-items:center;justify-content:center}
+.honmei .daiji{position:relative;isolation:isolate;writing-mode:vertical-rl;text-orientation:upright;font-family:"Hiragino Sans W9","Hiragino Sans","Noto Sans CJK JP",sans-serif;font-weight:900;font-size:112pt;line-height:0.86;letter-spacing:-6pt;color:#e30613}
+.honmei .daiji::before,.honmei .daiji::after{content:attr(data-text);position:absolute;inset:0;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:inherit;line-height:inherit;pointer-events:none}
+.honmei .daiji::after{-webkit-text-stroke:7px #fff;color:#fff;z-index:-1}
+.honmei .daiji::before{-webkit-text-stroke:15px #000;color:#000;z-index:-2;text-shadow:2px 3px 2px rgba(0,0,0,.35)}
+/* 馬柱（転置） */
+.bashira{left:16.8mm;top:52.7mm;width:206.9mm;height:184.6mm}
+table.uma{width:206.9mm;height:184.6mm;border-collapse:collapse;table-layout:fixed}
+table.uma td{border:0.4pt solid #888;font-size:6.5pt;line-height:1.12;text-align:center;vertical-align:middle;overflow:hidden;background:#fff;padding:0 0.2mm}
+table.uma td.lab{background:#22227A;color:#fff;font-weight:700;font-size:8pt;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.5pt}
+table.uma td.lab.raceinfo{writing-mode:horizontal-tb;font-size:7pt;line-height:1.35;font-weight:700}
+td.wk{font-weight:900;font-size:8pt}
+td.no{font-weight:800;font-size:8.5pt}
+td.ped{padding:1mm 0}
+.pedwrap{display:flex;height:100%;justify-content:center;align-items:flex-start;gap:0.4mm}
+.pedwrap .nm{writing-mode:vertical-rl;text-orientation:upright;font-weight:800;font-size:9.5pt;letter-spacing:.6pt;white-space:nowrap}
+.pedwrap .ss{writing-mode:vertical-rl;text-orientation:mixed;font-size:5pt;color:#555;line-height:1.15;white-space:nowrap}
+td.mk{font-size:11pt;font-weight:900}
+td.prev{font-size:6pt;line-height:1.15}
+td.tan{padding:1mm 0.3mm;vertical-align:top}
+.tanwrap{height:56mm;writing-mode:vertical-rl;text-orientation:mixed;font-size:6pt;line-height:1.25;text-align:left;margin:0 auto;letter-spacing:.3pt}
+.mk-honmei{color:#c8000a}.mk-taikou{color:#1462b4}.mk-tan{color:#d3000a}.mk-ren{color:#0a8a3a}.mk-osae{color:#8a7320}.mk-ana{color:#e8804a}.mk-x{color:#7a4fb0}
+/* 見解 */
+.k-head{left:257.5mm;top:244mm;width:27.1mm;height:87mm;color:#fff;font-weight:900;font-size:17pt;writing-mode:vertical-rl;text-orientation:upright;display:flex;align-items:center;justify-content:center;letter-spacing:10pt}
+.k1{left:121mm;top:245mm;width:133mm;height:44mm;background:#fff;padding:1.5mm}
+.k2{left:121mm;top:292mm;width:133mm;height:39mm;background:#fff;padding:1.5mm}
+.kbox{writing-mode:vertical-rl;text-orientation:mixed;font-size:10pt;line-height:1.7;height:100%;width:100%;text-align:start;color:#1a1a2a;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif CJK JP",serif}
+.kbox .t{font-weight:900;font-size:10pt}
+.t.honmei{color:#c8000a}.t.taikou{color:#1462b4}.t.tan{color:#d3000a}.t.ren{color:#0a8a3a}.t.osae{color:#8a7320}.t.x{color:#7a4fb0}.t.ana{color:#e8804a}
+/* コースと展開 */
+.course-head{left:12.7mm;top:245mm;width:105.5mm;font-size:13pt;font-weight:900;color:#FECE3A;font-family:"Hiragino Sans W9","Hiragino Sans","Noto Sans CJK JP";letter-spacing:1pt}
+.pace-label{left:15mm;top:331mm;width:100mm;font-size:9.5pt;font-weight:800;color:#22227A}
+.pgauge{left:16mm;top:339.5mm;width:96mm;height:5mm;border-radius:3mm;background:linear-gradient(90deg,#2a6df0,#2bbf7e,#e8c23a,#e0563f)}
+.ppin{position:absolute;top:-1.8mm;width:1.3mm;height:8.6mm;background:#fff;border-radius:.6mm;box-shadow:0 0 2px rgba(0,0,0,.6)}
+.plabels{left:16mm;top:346mm;width:96mm;display:flex;justify-content:space-between;font-size:7.5pt;font-weight:700;color:#444}
+.pace-text{left:15mm;top:353mm;width:101mm;height:30mm;font-size:8pt;line-height:1.5;color:#333}
+/* 買い目 */
+.buy-head{left:119.2mm;top:337mm;width:135.6mm;text-align:center;font-size:11pt;font-weight:900;color:#d3000a}
+.buy-body{left:122mm;top:349mm;width:131mm;font-size:11.5pt;line-height:1.65;font-variant-numeric:tabular-nums}
+.buy-body b{color:#d3000a}
+.honbuy{left:257.5mm;top:337mm;width:27.1mm;height:46mm;color:#fff;font-weight:900;font-size:20pt;writing-mode:vertical-rl;text-orientation:upright;display:flex;align-items:center;justify-content:center;letter-spacing:5pt}
+.disc{left:12.7mm;top:392mm;width:256.8mm;font-size:6.5pt;color:#555}
+svg{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="abs bg-main"></div>
+  <div class="abs navy-title"></div>
+  <div class="abs gold"></div>
+  <div class="abs bluepanel"></div>
+  <div class="abs navy-course"></div>
+  <div class="abs lblue-top"></div>
+  <div class="abs lblue-buy"></div>
+  <div class="abs buybox"></div>
+  <div class="abs diagbox"><svg viewBox="0 0 520 340" width="100%" height="100%" id="course"></svg></div>
+
+  <div class="abs date">2026年（令和8年）6月14日（日曜）　3回阪神4日目　11R　発走15:40　／　芝2200m（右回り・内／Bコース）・3歳上GⅠ・定量・18頭立て</div>
+  <div class="abs title"><span class="rn">第67回 宝塚記念<span class="g2">（GⅠ）</span></span></div>
+  <div class="abs mast"><span class="nm">競馬蒼天</span></div>
+  <div class="abs gi vt">前人未到、春古馬三冠へ</div>
+
+  <div class="abs honmei"><div class="daiji" id="honmeiName" data-text="クロワデュノール">クロワデュノール</div></div>
+
+  <div class="abs bashira"><table class="uma"><tbody id="umabody"></tbody></table></div>
+
+  <div class="abs k-head vt">本紙見解</div>
+  <div class="abs k1"><div class="kbox"><span class="t honmei">◎クロワデュノール</span>が断然の主役だ。大阪杯①→天皇賞(春)①と破竹の連勝で、前人未到の春古馬三冠へ王手をかけた。最終追い切りはA評価、「高いレベルで状態を維持」と地力は別格。3枠5番の絶好枠を引き、3〜4角から早めに動くロングスパートは直線の短い阪神内回りに最も適する。死角は小さく、自信を持って本命に推す。対抗は<span class="t taikou">○メイショウタバル</span>。昨年の覇者で、武豊の手綱から自分のペースに持ち込む逃げが最大の武器。8枠16番でも1コーナーまで約525mと長く、楽に前へ取り付ける。淀みなく運べば直線でもうひと伸び、史上3頭目の連覇と父仔制覇の夢がある。</div></div>
+  <div class="abs k2"><div class="kbox">単穴は<span class="t tan">▲レガレイラ</span>。追い切りはS評価で「前走以上」の絶好気配、良馬場の牝馬は近年5/5で馬券内と相性も良い。大外⑰から脚を溜め、流れが速まれば一気がある。連下は<span class="t ren">△ダノンデサイル</span>（最内①・大阪杯③有馬記念③と堅実）と<span class="t ren">△コスモキュランダ</span>（早め進出のまくりが内回り向き）。押さえに<span class="t osae">☆マイユニバース</span>、前々で粘れば残り目も。人気の<span class="t x">✕ミュージアムマイル</span>は有馬以来5カ月・斤量増で評価を下げる。穴は金鯱賞①の追込<span class="t ana">⑬シェイクユアハート</span>、前崩れ歓迎の末脚を警戒。展開はメイショウタバルが先手、マイユニバース・ミステリーウェイが続いて平均〜ややハイ。阪神の急坂を2度越える持続力戦と読み、好位差しの本命を信頼する。</div></div>
+
+  <div class="abs course-head">コースと展開</div>
+  <div class="abs pace-label">想定ペース　平均〜ややハイ（持続）</div>
+  <div class="abs pgauge"><div class="ppin" style="left:60%"></div></div>
+  <div class="abs plabels"><span>スロー</span><span>平均</span><span>ハイ</span></div>
+  <div class="abs pace-text">逃げは⑯メイショウタバル。⑮マイユニバース・⑱ミステリーウェイが続き、単騎にはなりにくい。下り坂発進で前半は流れやすく、阪神内回りの急坂を2度越える持続力戦。中団・好位差し勢が台頭しやすく、後方一気は展開待ち。</div>
+
+  <div class="abs buy-head">買い目</div>
+  <div class="abs buy-body">
+    馬単　⑤→⑯・⑰・①<br>
+    3連複　<b>本線</b> ⑤-⑯-⑰ ／ 軸⑤流し ⑤-(⑯⑰①)-(⑨⑮⑬)<br>
+    3連単　<b>本線</b> ⑤→⑯→⑰ Ｆ ／ <b>大穴</b> ⑤→⑰→⑬・⑨
+  </div>
+  <div class="abs honbuy vt">本紙買い目</div>
+
+  <div class="abs disc">※印・見解は本紙の予想であり的中を保証するものではありません。予想オッズは参考値、馬体重・馬場・最終オッズは確定値と異なる場合があります。データは主催者発表のものと照合のうえご確認ください。無断転載を禁じます。</div>
+</div>
+
+<script>
+const W={1:'#ffffff',2:'#1C1C1C',3:'#FF0000',4:'#0070C0',5:'#FFFF00',6:'#92D050',7:'#FFC000',8:'#FF5AE6'};
+const WT={1:'#111',2:'#fff',3:'#fff',4:'#fff',5:'#111',6:'#111',7:'#111',8:'#111'};
+// 馬番:[waku,name,sire,mf(母父),kg,jockey,barn,mark,prev,tan]
+const D={
+ 1:[1,"ダノンデサイル","エピファネイア","Congrats","58","戸崎圭太","栗・安田翔","△","大阪杯③／有馬記念③","前走大阪杯③、有馬記念③と上位を外さない堅実派。本来は左回り向きだが、阪神2200は1角まで約525mと長く、最内①でロスなく運べるのは好材料。良馬場かつ直線急坂は〔3-0-4-0〕と得意。先行して粘り込み、3着内の中心に。"],
+ 2:[1,"ミュージアムマイル","リオンディーズ","ハーツクライ","56","Ｄ.レーン","栗・高柳大","✕","有馬記念①／天皇賞秋②","昨年の有馬記念①の実力馬だが、ドバイ・香港を見送り有馬以来5カ月ぶり。有馬直行は〔0.1.1.3〕で勝ち例なく、斤量2kg増も逆風。能力は最上位もローテと状態に不安を抱え、人気でも評価を下げて状態注。"],
+ 3:[2,"シュガークン","ドゥラメンテ","サクラバクシンオー","58","吉村誠之助","栗・清水久","","新潟大⑮／青葉賞①","半兄に顕彰馬キタサンブラックを持つ良血。青葉賞①の実績はあるが、前走新潟大賞典⑮と立て直し途上。先行力は使えるが、G1の相手強化では一枚足りない印象。"],
+ 4:[2,"ミクニインスパイア","アドマイヤマーズ","ティンバーカントリー","58","丹内祐次","美・林徹","","日経賞②／グレートＦ①","条件戦から勝ち上がり日経賞②まで駆けた上がり馬。前で粘る競馬が身上だが、初のGⅠ・一線級相手は未知数。展開が向けば残り目まで。"],
+ 5:[3,"クロワデュノール","キタサンブラック","Cape Cross","58","北村友一","栗・斉藤崇","◎","天皇賞春①／大阪杯①","大阪杯①→天皇賞春①と充実一途、春古馬三冠へ王手。追い切りはA評価で「高いレベルで維持」、3枠5番の絶好枠も味方。3〜4角で早めに動くロングスパートが身上で、直線の短い阪神内回りは最も合う舞台。断然の主役。"],
+ 6:[3,"ビザンチンドリーム","エピファネイア","ジャングルポケット","58","西村淳也","栗・坂口智","","アミールＴ⑦／フォワ賞①","仏フォワ賞①と海外重賞を制した実力派。エピファネイア産駒のスタミナは魅力だが、前走サウジのアミールトロフィー⑦と本調子は今ひとつ。展開待ちの差し。"],
+ 7:[4,"ファミリータイム","リアルスティール","Galileo","58","幸英明","栗・石坂公","","阪神大⑨／日経新春②","日経新春杯②の実績はあるが、前走阪神大賞典⑨。長距離寄りのステイヤーで、2200の決め手勝負ではやや忙しい。"],
+ 8:[4,"タガノデュード","ヤマカツエース","ハーツクライ","58","高杉吏麒","栗・宮徹","","天皇賞春⑥／小倉大①","小倉大賞典①のハンデ戦巧者。前走天皇賞春⑥は距離も長く度外視可。先行して粘りたいが、GⅠの壁は高い。"],
+ 9:[5,"コスモキュランダ","アルアイン","Southern Image","58","横山武史","美・加藤士","△","日経賞⑦／有馬記念②","一昨年の皐月賞②・有馬記念②の素質馬。前走日経賞⑦は度外視可で、早めに動いて持続力を活かすまくり脚質は阪神内回り向き。ロベルト的なスタミナを武器に、本命が動く位置から差し込む連下本線。"],
+ 10:[5,"ジューンテイク","キズナ","シンボリクリスエス","58","松山弘平","栗・武英智","","クイーンＥ⑧／京都記①","今春の京都記念①と阪神に近い舞台で実績。前走クイーンエリザベス2世C⑧は香港遠征。好位から立ち回れれば馬券圏内も。"],
+ 11:[6,"シンエンペラー","Siyouni","Galileo","58","坂井瑠星","栗・矢作","","天皇賞春⑦／ネオムＴ④","Siyouni×Galileoの欧州良血で半兄に活躍馬。前走天皇賞春⑦。中団から立ち回るが、勝ち切るには展開の助けが要る。"],
+ 12:[6,"マイネルエンペラー","ゴールドシップ","ロージズインメイ","58","川田将雅","栗・清水久","","阪神大⑤／ＡＪＣＣ⑪","日経賞①の実績馬で川田に乗り替わり。前走阪神大賞典⑤。ゴールドシップ産駒のスタミナはあるが、GⅠ上位とは差がある。"],
+ 13:[7,"シェイクユアハート","ハーツクライ","Sri Pekan","58","古川吉洋","栗・宮徹","穴","金鯱賞①／中日新①","前走金鯱賞①を大外一気で差し切り重賞2勝目。ハーツクライ産駒の末脚は本物で、ハイペースで前が崩れる波乱なら一気に突き抜ける。人気薄なら狙う大穴。"],
+ 14:[7,"スティンガーグラス","キズナ","Not for Sale","58","岩田望来","栗・友道","","ダイヤモンド①／アルゼンチン②","ダイヤモンドS①の長距離巧者。Lyphard持ちの持続力は魅力だが、GⅠのスピード勝負ではやや忙しい。展開待ち。"],
+ 15:[7,"マイユニバース","レイデオロ","ネオユニヴァース","58","横山典弘","栗・武幸","☆","日経賞①／湾岸Ｓ①","日経賞①を逃げ切るなど自在の先行力。横山典の手綱で前々の好位を取り切れれば。メイショウタバルと隊列を作りペースを左右する展開の鍵で、前残りなら押さえ必須。"],
+ 16:[8,"メイショウタバル","ゴールドシップ","フレンチデピュティ","58","武豊","栗・石橋守","○","大阪杯②／宝塚記念①","昨年の覇者で連覇＆父仔制覇を狙う。前走大阪杯②。武豊の手綱で自分のペースに持ち込む逃げが最大の武器で、8枠16番でも1角まで長く前に取り付ける。淀みなく運べば直線でもうひと粘り、対抗に推す。"],
+ 17:[8,"レガレイラ","スワーヴリチャード","ハービンジャー","56","Ｃ.ルメール","美・木村哲","▲","有馬記念④／エリザベス①","GⅠ3勝の現役牝馬トップクラス。追い切りはS評価で「前走以上のパフォーマンスも」と絶好。昨年の宝塚⑪は度外視でき、良馬場の牝馬は近年5/5で馬券内。大外から脚を溜め、ハイペースなら一気の単穴。"],
+ 18:[8,"ミステリーウェイ","ジャスタウェイ","High Chaparral","58","松本大輝","栗・小林真","","天皇賞春⑧／アルゼンチン①","アルゼンチン共和国杯①の実績はあるが、前走天皇賞春⑧。先行してメイショウタバルを2番手で追う役回り。ハナを譲れば持ち味は出るが、勝ち負けまでは。"],
+};
+const MKC={"◎":"mk-honmei","○":"mk-taikou","▲":"mk-tan","△":"mk-ren","☆":"mk-osae","穴":"mk-ana","✕":"mk-x"};
+const NUMS=[]; for(let n=18;n>=1;n--) NUMS.push(n);   // 右端が1番
+const ROWS=[
+ ["枠番",8.1,(n)=>{const w=D[n][0];return `<td class="wk" style="background:${W[w]};color:${WT[w]}">${w}</td>`;}],
+ ["馬番",8.1,(n)=>`<td class="no">${n}</td>`],
+ ["RACEINFO",56.1,(n)=>{const d=D[n];return `<td class="ped"><div class="pedwrap"><div class="nm">${d[1]}</div><div class="ss">父${d[2]}／母父${d[3]}</div></div></td>`;}],
+ ["斤量",7.7,(n)=>`<td>${D[n][4]}</td>`],
+ ["騎手",7.7,(n)=>`<td style="font-size:6.2pt">${D[n][5]}</td>`],
+ ["厩舎",7.7,(n)=>`<td style="font-size:5.8pt">${D[n][6]}</td>`],
+ ["本紙",9.7,(n)=>{const m=D[n][7];return `<td class="mk ${MKC[m]||''}">${m||'－'}</td>`;}],
+ ["前走",21.9,(n)=>`<td class="prev">${D[n][8]}</td>`],
+ ["短評",57.6,(n)=>`<td class="tan"><div class="tanwrap">${D[n][9]}</div></td>`],
+];
+const RACEINFO='6月14日<br>発走15:40<br>阪神<br>11R<br>宝塚記念<br>（GⅠ）';
+const tb=document.getElementById('umabody');
+ROWS.forEach(r=>{
+  const [lab,h,fn]=r;
+  let html=`<tr style="height:${h}mm">`;
+  NUMS.forEach(n=>{html+=fn(n);});
+  if(lab==='RACEINFO') html+=`<td class="lab raceinfo" style="width:20mm">${RACEINFO}</td>`;
+  else html+=`<td class="lab" style="width:20mm">${lab}</td>`;
+  html+='</tr>';
+  tb.insertAdjacentHTML('beforeend',html);
+});
+document.querySelectorAll('#umabody tr').forEach(tr=>{
+  const tds=tr.children;
+  for(let i=0;i<tds.length-1;i++) tds[i].style.width=((206.9-20)/18)+'mm';
+});
+// ◎本命 飾り字フィット
+(function(){
+  const hn=Object.keys(D).map(Number).find(n=>D[n][7]==='◎');
+  const dj=document.getElementById('honmeiName');
+  if(hn){dj.textContent=D[hn][1];dj.dataset.text=D[hn][1];}
+  const box=dj.parentElement;
+  let fs=112; dj.style.fontSize=fs+'pt';
+  for(let i=0;i<60 && (dj.scrollHeight>box.clientHeight-2 || dj.scrollWidth>box.clientWidth-1);i++){fs-=2;dj.style.fontSize=fs+'pt';}
+})();
+// 見解フィット
+(function(){
+  const els=[document.querySelector('.k1 .kbox'),document.querySelector('.k2 .kbox')].filter(Boolean);
+  let fs=10; const apply=()=>els.forEach(e=>e.style.fontSize=fs+'pt'); apply();
+  const over=()=>els.some(e=>e.scrollWidth>e.clientWidth+1);
+  for(let i=0;i<32 && over() && fs>7.5; i++){fs-=0.25; apply();}
+})();
+// 短評フィット
+document.querySelectorAll('.tanwrap').forEach(e=>{
+  const cell=e.closest('td'); let fs=6.2; e.style.fontSize=fs+'pt';
+  for(let i=0;i<26 && e.scrollWidth>cell.clientWidth-1 && fs>3.4; i++){fs-=0.2; e.style.fontSize=fs+'pt';}
+});
+// ===== 阪神 芝2200m 右回り（内/Bコース）隊列図 =====
+(function(){
+  const svg=document.getElementById('course');const NS='http://www.w3.org/2000/svg';
+  const L=70,R=450,TOP=70,BOT=190,ry=60;
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const d=`M ${L} ${BOT} L ${R} ${BOT} A ${ry} ${ry} 0 0 0 ${R} ${TOP} L ${L} ${TOP} A ${ry} ${ry} 0 0 0 ${L} ${BOT} Z`;
+  svg.appendChild(el('path',{d,fill:'#fff',stroke:'#22227A','stroke-width':10}));
+  const lab=(x,y,t,c,s)=>{const e=el('text',{x,y,fill:c||'#333','font-size':s||12,'font-family':'Noto Sans CJK JP, Hiragino Sans','text-anchor':'middle'});e.textContent=t;svg.appendChild(e);};
+  lab(260,26,'阪神 ・ 芝2200m ・ 右回り（内）','#fff',16);
+  // ゴール板＝下直線の左端（右回り）
+  svg.appendChild(el('line',{x1:L+10,y1:BOT-12,x2:L+10,y2:BOT+12,stroke:'#fff','stroke-width':3}));
+  lab(L+10,BOT+26,'ゴール','#fff',12);lab((L+R)/2,BOT+26,'ホームストレッチ','#dce8f5',11);
+  // コーナー：1C左下 2C左上 向正面 3C右上 4C右下
+  lab(L-24,BOT-26,'1C','#dce8f5',10);lab(L-24,TOP+26,'2C','#dce8f5',10);lab((L+R)/2,TOP-10,'向正面','#dce8f5',11);
+  lab(R+24,TOP+26,'3C','#dce8f5',10);lab(R+24,BOT-26,'4C','#dce8f5',10);
+  // 発走（ゴールの約500m手前＝下直線右寄り〜4C）
+  const sx=L+250;svg.appendChild(el('line',{x1:sx,y1:BOT-12,x2:sx,y2:BOT+12,stroke:'#ffd23d','stroke-width':2.5,'stroke-dasharray':'5 3'}));lab(sx,BOT+26,'発走','#ffd23d',10);
+  // 進行方向矢印：下=R→L、上=L→R
+  const arrow=(x,y,dir)=>svg.appendChild(el('path',{d:dir>0?`M ${x} ${y} l 12 5 l -12 5 z`:`M ${x} ${y} l -12 5 l 12 5 z`,fill:'#7CFC9E'}));
+  arrow((L+R)/2+6,BOT-6,-1);arrow((L+R)/2-6,TOP-4,1);
+  // 隊列（向正面：先頭=右端、travel L→R）
+  const order=[16,15,18,1,3,4,8,10,5,11,6,14,7,2,12,9,13,17];
+  const xLead=R-95,dx=((R-95)-(L+30))/(order.length-1);
+  order.forEach((num,i)=>{const w=D[num][0];const x=xLead-i*dx,y=TOP+((i%2)?16:0);
+    if(num===16)svg.appendChild(el('circle',{cx:x,cy:y,r:12,fill:'none',stroke:'#ffd23d','stroke-width':2}));
+    if(num===5)svg.appendChild(el('circle',{cx:x,cy:y,r:12.5,fill:'none',stroke:'#c8000a','stroke-width':2.5}));
+    svg.appendChild(el('circle',{cx:x,cy:y,r:9,fill:W[w],stroke:'#333','stroke-width':1}));
+    const t=el('text',{x,y:y+3.2,fill:WT[w],'font-size':9,'font-weight':'700','font-family':'Noto Sans CJK JP, Hiragino Sans','text-anchor':'middle'});t.textContent=num;svg.appendChild(t);});
+  lab(260,232,'右回り（時計回り）／発走＝ゴール板の約500m手前〔2200−約1700・内/B〕→ゴール板を1回通過→1周→決勝','#dce8f5',9.5);
+  lab(260,248,'1角まで約525m・下り坂発進／急坂2回　◎金=⑤　逃=⑯','#dce8f5',9.5);
+})();
+</script>
+</body>
+</html>
